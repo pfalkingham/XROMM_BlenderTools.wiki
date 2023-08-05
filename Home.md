@@ -4,6 +4,7 @@ This wiki will provide an overview of the tools available, and how to use them.
 XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalkingham.com), and aim to replicate (a subset of the) functionality of [XROMM Maya Tools](https://bitbucket.org/xromm/xromm_mayatools/src/master/) by [Dave Baier](https://biology.providence.edu/faculty-members/david-baier/).
 
 
+## Contents
 1. [Installation](#installation)
 1. [Importing cameras and image planes](#importing-cameras-and-image-planes)
 1. [Importing objects](#importing-objects)
@@ -14,6 +15,10 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. Creating CT markers - vAVG
 1. Exporting CT markers
 1. Interoperability of scenes between Blender and Maya
+
+
+***
+
 
 ### Installation
 
