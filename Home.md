@@ -24,3 +24,5 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 
 1. Exporting CT markers
 
+1. Interoperability of scenes between Blender and Maya
+
