@@ -30,7 +30,7 @@ If installed correctly, an XROMM tab while appear on the right of the viewport:
 
 ![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/38e82712-2ff1-4cb6-896e-6ff3cdd1981a)
 
-
+***
 
 ### Importing Cameras and Image Planes
 
@@ -46,10 +46,23 @@ You'll need to turn on viewport shading to see the textured image plane.
 
 ![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/09ff5b66-3cb5-4244-a3d2-6b90f73a5030)
 
+Note that a relationship line appears between the camera and image plane (this can be turned off in overlay options).
+
+The image plane can be moved only parallel to the camera, and should scale such that it covers a constant field of view:
+
+![cameramove](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/e8e8011a-a8ad-4a46-b53a-7d6a9df784df)
+
+To view through an xcam, open the sidebar, go to the 'view' tab, and set the active camera to the camera of your choice.  You'll then view through active camera to use that camera as is.  To replicate the PSTR tool from XROMM Maya Tools, just untick 'lock camera to 3D view', and you can then pan and dolly without affecting the camera/image plane alignment:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/b4794f0c-36e1-42be-9225-863e931bfddb)
+
+
+***
 
 ### Importing Objects
 
 XROMM Maya tools included an option for importing objs via the imp tool.  In XROMM Blender tools we rely on the native obj import to bring meshes in.  File -> Import, select file type, then select file.
 
+***
 
 ### Applying rigid body transformations
