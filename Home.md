@@ -9,7 +9,7 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. [Importing cameras and image planes](#importing-cameras-and-image-planes)
 1. [Importing objects](#importing-objects)
 1. [Applying rigid body transformations](#applying-rigid-body-transformations)
-1. Creating Axes
+1. [Creating Axes](#creating-axes)
 1. Measuring relative motion
 1. Exporting Data
 1. Creating CT markers - vAVG
@@ -73,9 +73,11 @@ Select the object you want to apply rigid body transformations to, in the image 
 
 Note that unlike XROMM Maya Tools, this is almost instant, and does not play through the timeline, nor does it set the timeline to the number of animation frames.
 
-![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/1eb21edd-1915-4ede-a078-e8ef620c2310)
-
 If you want to set transparancy whilst using Viewport shading or EEVEE renderer, you need to set the Alpha of the material, but also enable backface Culling and set Blend Mode to 'Alpha Blend' for that material:
 ![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ea5822c9-f035-4d92-b6c6-c2a3269af1d2)
 
 ***
+
+### Creating Axes
+
+Under the 'Axes and Rel Motion' panel, there are two options for creating axes, with or without locators.  This follows the same workflow as XROMM Maya Tools.
