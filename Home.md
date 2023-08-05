@@ -34,6 +34,18 @@ If installed correctly, an XROMM tab while appear on the right of the viewport:
 
 ### Importing Cameras and Image Planes
 
+XROMM Blender tools currently only works on the MayaCamv2 exported from XMALab.  v1 support is unlikely to be implemented, having been superseded by v2.
+
+Having exported maya cam files from XMALab, select the file in the XCam tab.  If you exported undistorted images from XMALab, you can select the first of these, and tick 'image sequence?'.  You can also load a single image (e.g. of the calibration cube), or a movie file (AVI, MP4, etc).
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ea0cefad-4dc2-4091-86b2-e6e577a4fbb8)
+
+You should also name your camera.  Note that if the name already exists, blender will append .001 (then .002, .003, etc).
+
+You'll need to turn on viewport shading to see the textured image plane.
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/09ff5b66-3cb5-4244-a3d2-6b90f73a5030)
+
 
 ### Importing Objects
 
