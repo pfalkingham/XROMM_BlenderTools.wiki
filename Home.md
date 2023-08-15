@@ -10,7 +10,7 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. [Importing objects](#importing-objects)
 1. [Applying rigid body transformations](#applying-rigid-body-transformations)
 1. [Creating Axes](#creating-axes)
-1. [Measuring relative motion](#measuring-relative-motion)
+1. [Calculating relative motion](#calculating-relative-motion)
 1. [Visualizing motion data](#visualizing-motion-data)
 1. Exporting Data
 1. Creating CT markers - vAVG
@@ -94,7 +94,7 @@ Creating **with **locators will generate an axis object as above, but with two l
 
 ***
 
-## Measuring relative motion
+## Calculating relative motion
 
 Ensure that your timeline is in a place where you would consider the motion to be zero, and that your axis object is correctly oriented.  Then select the axis object, proximal object, and distal object (these terms are slightly confusing for e.g. skulls, but you will have your own convention for this).
 
