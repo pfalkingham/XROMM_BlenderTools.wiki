@@ -114,6 +114,7 @@ To visualize the data on the axis_Data object, change the view (or open a new wi
 
 You can then view XYZ translations and rotations representing the relative motions between your proximal and distal objects.  Here is the Pig Feeding data:
 
-![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/0a6cc850-6e7b-4105-9f92-fc4f6196ac9e)
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/90907718-4036-4ef8-9811-e38d9dfa6725)
+
 
 Z Euler rotation here shows the mouth opening and closing. 
