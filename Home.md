@@ -20,7 +20,7 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 ***
 
 
-### Installation [(_Top_)](#contents)
+### Installation
 
 Download the latest zip file from the [releases page](https://github.com/pfalkingham/XROMM_BlenderTools/releases).  In Blender, go to Edit -> preferences -> add-ons and then install from zip. It should appear in the add-ons list, and be ticked:
 
@@ -32,7 +32,7 @@ If installed correctly, an XROMM tab while appear on the right of the viewport:
 
 ***
 
-### Importing Cameras and Image Planes [(_Top_)](#contents)
+### Importing Cameras and Image Planes
 
 XROMM Blender tools currently only works on the MayaCamv2 exported from XMALab.  v1 support is unlikely to be implemented, having been superseded by v2.
 
@@ -59,13 +59,13 @@ To view through an xcam, open the sidebar, go to the 'view' tab, and set the act
 
 ***
 
-### Importing Objects [(_Top_)](#contents)
+### Importing Objects
 
 XROMM Maya tools included an option for importing objs via the imp tool.  In XROMM Blender tools we rely on the native obj import to bring meshes in.  File -> Import, select file type, then select file.
 
 ***
 
-### Applying rigid body transformations [(_Top_)](#contents)
+### Applying rigid body transformations
 
 Select the object you want to apply rigid body transformations to, in the image below that's the cranium, then in the XROMM sidebar, expand the 'Import XYZ or motion Data' tab and select the rigid body transformation file exported from XMALab, and click 'Import Data to Selected Object':
 
@@ -78,6 +78,6 @@ If you want to set transparancy whilst using Viewport shading or EEVEE renderer,
 
 ***
 
-### Creating Axes [(_Top_)](#contents)
+### Creating Axes
 
 Under the 'Axes and Rel Motion' panel, there are two options for creating axes, with or without locators.  This follows the same workflow as XROMM Maya Tools.
