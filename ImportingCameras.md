@@ -1,0 +1,24 @@
+
+### Importing Cameras and Image Planes
+
+XROMM Blender tools currently only works on the MayaCamv2 exported from XMALab.  v1 support is unlikely to be implemented, having been superseded by v2.
+
+Having exported maya cam files from XMALab, select the file in the XCam tab.  If you exported undistorted images from XMALab, you can select the first of these, and tick 'image sequence?'.  You can also load a single image (e.g. of the calibration cube), or a movie file (AVI, MP4, etc).
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ea0cefad-4dc2-4091-86b2-e6e577a4fbb8)
+
+You should also name your camera.  Note that if the name already exists, blender will append .001 (then .002, .003, etc).
+
+You'll need to turn on viewport shading to see the textured image plane.
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/09ff5b66-3cb5-4244-a3d2-6b90f73a5030)
+
+Note that a relationship line appears between the camera and image plane (this can be turned off in overlay options).
+
+The image plane can be moved only parallel to the camera, and should scale such that it covers a constant field of view:
+
+![cameramove](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/e8e8011a-a8ad-4a46-b53a-7d6a9df784df)
+
+To view through an xcam, open the sidebar, go to the 'view' tab, and set the active camera to the camera of your choice.  You'll then view through active camera to use that camera as is.  To replicate the PSTR tool from XROMM Maya Tools, just untick 'lock camera to 3D view', and you can then pan and dolly without affecting the camera/image plane alignment:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/b4794f0c-36e1-42be-9225-863e931bfddb)
