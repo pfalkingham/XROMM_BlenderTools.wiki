@@ -107,3 +107,13 @@ Click 'Calculate relative motion', and the relative motion between the two objec
 ***
 
 ### Visualizing motion data
+
+To visualize the data on the axis_Data object, change the view (or open a new window) to the graph editor, using the editor type button in the top left:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ee7b0daa-9c70-4b31-9107-92cdd174bb0a)
+
+You can then view XYZ translations and rotations representing the relative motions between your proximal and distal objects.  Here is the Pig Feeding data:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/0a6cc850-6e7b-4105-9f92-fc4f6196ac9e)
+
+Z Euler rotation here shows the mouth opening and closing. 
