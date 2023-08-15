@@ -10,7 +10,8 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. [Importing objects](#importing-objects)
 1. [Applying rigid body transformations](#applying-rigid-body-transformations)
 1. [Creating Axes](#creating-axes)
-1. Measuring relative motion
+1. [Measuring relative motion](#measuring-relative-motion)
+1. [Visualizing motion data](#visualizing-motion-data)
 1. Exporting Data
 1. Creating CT markers - vAVG
 1. Exporting CT markers
@@ -80,4 +81,29 @@ If you want to set transparancy whilst using Viewport shading or EEVEE renderer,
 
 ### Creating Axes
 
-Under the 'Axes and Rel Motion' panel, there are two options for creating axes, with or without locators.  This follows the same workflow as XROMM Maya Tools.
+Under the 'Axes and Rel Motion' panel, there are two options for creating axes, with or without locators.  This follows the same workflow as XROMM Maya Tools. I have not implemented hemi-axes, only full, and the size is currently hardcoded at 5 cm. 
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/da381591-df8e-4d0a-9ec2-68b90b1dfd19)
+
+Start by setting the timeline to a position where your bones are in 'neutral' or 'zero' position. This may be CT space, key-framed at frame 0, or it may be a part of the animation where the bones are in a certain position (e.g. for the pig dataset, where the mouth is fully closed).
+
+Creating axes **without **locators, will generate a new axis object with the name specified. This will be a single object, with red, green and blue axes representing X, Y, and Z.  Move the axis object by hand to where you want it in accordance with your joint coordinate system.
+
+Creating **with **locators will generate an axis object as above, but with two locators (empty arrows) that determine the orientation of the Z axis.  Move each locator to a side of the joint (I recommend enabling vertex snapping to snap them to the mesh). The axis object will align with them.  You can then use the rotate tool to orient the X and Y axes of the object in accordance with your joint coordinate system (Z should be in the line of most rotation, then Y, then finally X, as for the Maya workflow).
+
+
+***
+
+## Measuring relative motion
+
+Ensure that your timeline is in a place where you would consider the motion to be zero, and that your axis object is correctly oriented.  Then select the axis object, proximal object, and distal object (these terms are slightly confusing for e.g. skulls, but you will have your own convention for this).
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/de725dfa-8597-4f40-946b-d93397483ab9)
+
+You can select the objects by using the eyedropper tool, clicking in the box and selecting from a list, clicking in the box and typing its name, or dragging the object from the outliner to the box.
+
+Click 'Calculate relative motion', and the relative motion between the two objects (proximal and distal) will be calculated. The specified axis object will be parented to the distal object, and a duplicate (<axisname>Prox) will be parented to the proximal object. An empty with the same name as the original axis but the suffix '_Data' (i.e. <axisname>_Data) will be created in the scene, and its translations and rotations will be the relative motion between the proximal and distal objects.
+
+***
+
+## Visualizing motion data
