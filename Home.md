@@ -12,10 +12,10 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. [Creating Axes](#creating-axes)
 1. [Calculating relative motion](#calculating-relative-motion)
 1. [Visualizing motion data](#visualizing-motion-data)
-1. Exporting Data
-1. Creating CT markers - vAVG
-1. Exporting CT markers
-1. Interoperability of scenes between Blender and Maya
+1. [Exporting Data](#exporting-data)
+1. [Creating CT markers (vAVG)](#creating-ct-markers)
+1. [Exporting CT markers](#exporting-ct-makers)
+1. [Interoperability of scenes between Blender and Maya](#interoperability-of-scenes-between-blender-and-maya)
 
 
 ***
@@ -117,4 +117,75 @@ You can then view XYZ translations and rotations representing the relative motio
 ![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/90907718-4036-4ef8-9811-e38d9dfa6725)
 
 
-Z Euler rotation here shows the mouth opening and closing. 
+Z Euler rotation here shows the mouth opening and closing. You can play with line thickness and colours, and turn off view handles, to get better visualization of the curves. Best settings will depend on your personal Blender theme.
+
+***
+
+### Exporting Data
+
+Having calculated relative motion between two objects, you may now want to export this motion data to csv for further analysis, or visualization. To do so, select all _Data objects you wish to export data for.  There are three check boxes in the menu:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/f5f37e7b-b12f-464b-8d45-943bcf7b6c89)
+
+**Animation**, if checked, will write out data for the full timeline. If unchecked, only data for the current frame will be exported. _Each frame will be a new line in the output file._
+
+**Translation** and **Rotation** determine if translation and/or rotation are exported. You can export both, or one (you can technically export neither and have a blank file.
+
+The output file will contain a header row describing each column, e.g.:
+
+`joint2_Data_x, joint2_Data_y, joint2_Data_z, joint2_Data_rx, joint2_Data_ry, joint2_Data_rz`
+`-0.026590585708618164, 0.1744213104248047, 0.04173421859741211, -0.48922414541150505, 0.0312792681857366, 3.844748915406497`
+`-0.04173469543457031, 0.18427515029907227, 0.021346330642700195, -0.44945451519545954, 0.000996353324073531, 4.1064540167578825`
+`-0.04167032241821289, 0.184326171875, 0.02142167091369629, -0.4499066950628555, 0.00037480644831872203, 4.106950059246355`
+`-0.057942867279052734, 0.19927775859832764, 0.01659560203552246, -0.5355960072340141, 0.29396397807964986, 4.472716080810646`
+`-0.04289078712463379, 0.22357845306396484, 0.02605128288269043, -0.6155278434608221, 0.03133177860003438, 5.1121784545879265`
+`-0.04523301124572754, 0.24915802478790283, 0.04247784614562988, -0.7733601749665941, 0.055697181128318965, 5.775160157885323`
+`-0.06379508972167969, 0.26399707794189453, 0.027663707733154297, -0.7889581392359347, 0.15192464476053408, 6.420556685390876`
+
+***
+
+### Creating CT Markers
+
+This appears in XROMM Tools for Maya as 'vAVG' and averages vertices to locate a geometric centre. This is used for selecting a segmented CT marker and finding its position. 
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/3b049b26-9269-44af-af47-81c1fd5aeaa9)
+
+
+There is a checkbox **separate objects**, which if selected, will break the mesh into constituent parts (using mesh->separate by loose), and then find the centre of each part. This is useful if, for instance, you segmented all your markers via thresholding, and exported a single obj or stl file. If the box is unchecked, the centre will be found of all verticies in the selected mesh. Note that the splitting of the mesh is not undoable. If you wish to recombine the separated mesh parts later, use object->join
+
+There are two options: **accurate** and **fast**, determined with a toggle button (this button could be better and I will improve in a future version)
+
+**Accurate** is mathematically identical to the original Maya scripts, in that it will calculate the position based on the average location of each vertex in the model.  However, this can be susceptible to cases where a given marker might have many more vertices at one end, resulting in an average position that is not in the centre of the object. 
+
+**Fast**, conversely, uses the object's bounding box to find the centre. This will be more accurate for rounder, more uniform marker meshes, and significantly faster where there are many vertices. However, this method will be slightly incorrect if the markers have concave areas or are oddly shaped.
+
+In my testing, there's almost no difference in location between the methods, and any variation will probably be less than the errors in tracking and segmenting. However, users are advised to run their own checks first. Use **Accurate** if you want to stick to the original maths of the maya scripts.
+
+***
+
+### Exporting CT Markers
+
+Select all markers you wish to export positions for. If you've created them with the above method, they should have a prefix of 'm_' meaning they can easily by filtered and selected in the outliner:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ed756dbf-f2a3-447a-a85a-714b32da6658)
+
+
+If you click the 'Export marker positions' with the relevant markers selected, you will be given a file picker to choose where to save the file. The file will follow the format outlined above for exporting motion data, but will contain only translation data:
+
+`m_Cranium_x, m_Cranium_y, m_Cranium_z, m_Cranium.001_x, m_Cranium.001_y, m_Cranium.001_z, m_Cranium.002_x, m_Cranium.002_y, m_Cranium.002_z`
+`12.69406509399414, 8.168843269348145, 14.495115280151367, 14.354568481445312, 4.850256443023682, 22.676450729370117, 14.43957805633545, 4.888597011566162, 22.613536834716797`
+
+
+***
+
+### Interoperability of scenes between Blender and Maya
+
+Finally, I want to discuss interoperability between Blender and Maya.  I am very wary of splitting the XROMM community between Maya and Blender. As a reminder, most of the expertise in XROMM is currently firmly embedded in using Maya. However, recent advances in the 3D industry have seen improvements in the USD format. In my testing, if you save to USD , the file can be opened in either software, retaining **all* data except the image sequences for the image planes (which are already a pain to transfer between two people using the same software).  The following settings when saving as USD have been successful in my testing so far:
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/23a56b3f-f730-43a9-8ae4-1f3734788400)
+
+
+The scene exported directly from blender to USDc, and opened in maya, retains all animations, materials, and data (except image plane sequences):
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/d54e86e4-6400-4cb0-a74b-f9ed4ec396f5)
+
