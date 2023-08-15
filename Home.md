@@ -94,7 +94,7 @@ Creating **with **locators will generate an axis object as above, but with two l
 
 ***
 
-## Calculating relative motion
+### Calculating relative motion
 
 Ensure that your timeline is in a place where you would consider the motion to be zero, and that your axis object is correctly oriented.  Then select the axis object, proximal object, and distal object (these terms are slightly confusing for e.g. skulls, but you will have your own convention for this).
 
@@ -106,4 +106,4 @@ Click 'Calculate relative motion', and the relative motion between the two objec
 
 ***
 
-## Visualizing motion data
+### Visualizing motion data
