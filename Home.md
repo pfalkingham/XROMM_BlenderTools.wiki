@@ -9,6 +9,7 @@ XROMM Blender tools were written by [Peter Falkingham](https://wwww.peterfalking
 1. [Importing cameras and image planes](#importing-cameras-and-image-planes)
 1. [Importing objects](#importing-objects)
 1. [Applying rigid body transformations](#applying-rigid-body-transformations)
+1. [Importing XYZ translations and rotations](#importing-xyz-translations-and-rotations)
 1. [Creating Axes](#creating-axes)
 1. [Calculating relative motion](#calculating-relative-motion)
 1. [Visualizing motion data](#visualizing-motion-data)
@@ -76,6 +77,28 @@ Note that unlike XROMM Maya Tools, this is almost instant, and does not play thr
 
 If you want to set transparancy whilst using Viewport shading or EEVEE renderer, you need to set the Alpha of the material, but also enable backface Culling and set Blend Mode to 'Alpha Blend' for that material:
 ![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/ea5822c9-f035-4d92-b6c6-c2a3269af1d2)
+
+***
+
+### Importing XYZ translations and rotations
+
+You can also use the import panel to bring in XYZ translations or rotations, which may be a single frame or animated. These translations/rotations can be applied to existing, selected objects, or to new spheres. This is useful if, for instance, you want to bring in the XYZ locations of the calibration cube for checking data, or if you have individual markers not attached to bones (e.g. muscle markers).
+
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/7624a55c-a8df-4544-81f4-9599463d6a27)
+
+Select the csv file as for rigid body transformations, then select either translations or rotations in the checkboxes (Translation is selected by default, Rotation is not). Then select if you want these data to be applied to new spheres (which will take the name from the header), or to selected objects. You need to select objects in the order that you want the data applied to them.
+
+The CSV should take the format:
+
+`object1_x, object1_y, object1_z, object1_rx, object1_ry, object1_rz, object2_x ...etc`
+`followed by numerical data.  `
+
+Translations and Rotations are optional, so if you had a file with just translations, _rx, _ry, _rz would not be present, etc (you can technically untick both Translation and Rotation, but then nothing will be imported).
+
+New spheres are hardcoded to be 1cm in diameter, but can be scaled manually later.
+
+If data occurs on multiple lines, each line will be taken as a new frame.  NaN can be used to pad frames in the file (e.g. if data start at frame 100, you'd need 99 lines of NaN, NaN, NaN, etc.
+
 
 ***
 
@@ -148,12 +171,11 @@ The output file will contain a header row describing each column, e.g.:
 
 This appears in XROMM Tools for Maya as 'vAVG' and averages vertices to locate a geometric centre. This is used for selecting a segmented CT marker and finding its position. 
 
-![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/3b049b26-9269-44af-af47-81c1fd5aeaa9)
-
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/d923da3c-57fc-42c8-a383-d67f5726ac5c)
 
 There is a checkbox **separate objects**, which if selected, will break the mesh into constituent parts (using mesh->separate by loose), and then find the centre of each part. This is useful if, for instance, you segmented all your markers via thresholding, and exported a single obj or stl file. If the box is unchecked, the centre will be found of all verticies in the selected mesh. Note that the splitting of the mesh is not undoable. If you wish to recombine the separated mesh parts later, use object->join
 
-There are two options: **accurate** and **fast**, determined with a toggle button (this button could be better and I will improve in a future version)
+There are two options: **accurate** and **fast**, determined with a toggle button.
 
 **Accurate** is mathematically identical to the original Maya scripts, in that it will calculate the position based on the average location of each vertex in the model.  However, this can be susceptible to cases where a given marker might have many more vertices at one end, resulting in an average position that is not in the centre of the object. 
 
