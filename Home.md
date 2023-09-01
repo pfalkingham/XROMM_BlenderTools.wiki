@@ -99,6 +99,11 @@ New spheres are hardcoded to be 1cm in diameter, but can be scaled manually late
 
 If data occurs on multiple lines, each line will be taken as a new frame.  NaN can be used to pad frames in the file (e.g. if data start at frame 100, you'd need 99 lines of NaN, NaN, NaN, etc.
 
+If you import multiple objects and want to scale them all without changing their position, select all the objects then set transform pivot point to 'individual origins':
+![image](https://github.com/pfalkingham/XROMM_BlenderTools/assets/13521536/551e45a5-0c8b-44dd-9a34-09f9fc28805a)
+
+You can then adjust scale without them moving towards/away from each other.
+
 
 ***
 
